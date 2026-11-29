@@ -1,5 +1,6 @@
 package com.Emanuel.GerenciadorDePedidos.Domains.Catalogo;
 
+import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.CadastroProdutoDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.DadosAtualizacaoDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.ProdutosDTO;
 import jakarta.persistence.*;
@@ -34,7 +35,7 @@ public class Produtos {
     private CategoriaDeProdutos categoria;
 
 
-    public Produtos(ProdutosDTO p) {
+    public Produtos(CadastroProdutoDTO p) {
         this.nomeProduto = p.nomeProduto();
         this.precoProduto = p.precoProduto();
         this.descricaoProduto = p.descricaoProduto();

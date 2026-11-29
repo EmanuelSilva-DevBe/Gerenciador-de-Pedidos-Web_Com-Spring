@@ -1,6 +1,7 @@
 package com.Emanuel.GerenciadorDePedidos.Service;
 
 import com.Emanuel.GerenciadorDePedidos.DTO.ListaProdutosDTO;
+import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.CadastroProdutoDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.DadosAtualizacaoDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.ProdutosDTO;
 import com.Emanuel.GerenciadorDePedidos.Domains.Catalogo.Produtos;
@@ -30,7 +31,7 @@ public class ProdutosServices {
                 .collect(Collectors.toList());
     }
 
-    public Produtos cadastraProduto(ProdutosDTO p) {
+    public Produtos cadastraProduto(CadastroProdutoDTO p) {
         Produtos produto = new Produtos(p);
 
         return repositorio.save(produto);
