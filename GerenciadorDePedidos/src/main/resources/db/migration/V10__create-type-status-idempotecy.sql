@@ -1,0 +1,1 @@
+CREATE TYPE status_idempotency AS ENUM ('IN_PROGRESS', 'COMPLETED', 'FAILED')
