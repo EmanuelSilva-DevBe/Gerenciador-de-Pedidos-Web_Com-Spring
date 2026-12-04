@@ -6,6 +6,7 @@ import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.DadosDetalhamentoProdutoDTO
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.ProdutosDTO;
 import com.Emanuel.GerenciadorDePedidos.Domains.Catalogo.Produtos;
 import com.Emanuel.GerenciadorDePedidos.Service.ProdutosServices;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,6 +16,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 @RestController
 @RequestMapping("/api/produtos")
+@SecurityRequirement(name = "bearer-key")
 public class ProdutosController {
 
     private final ProdutosServices service;

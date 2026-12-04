@@ -2,6 +2,7 @@ package com.Emanuel.GerenciadorDePedidos.Infra.Configuration.Authentication;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -28,7 +29,7 @@ public class AuthenticationConfig {
                 .authorizeHttpRequests(s ->
                         {
                             s.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll();
-                            s.requestMatchers("/api/login").permitAll();
+                            s.requestMatchers(HttpMethod.POST, "/api/login").permitAll();
                             s.anyRequest().authenticated();
                         })
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
