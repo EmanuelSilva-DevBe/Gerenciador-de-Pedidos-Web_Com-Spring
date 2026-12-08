@@ -27,7 +27,8 @@ public class AuthenticationConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(s ->
                         {
-                            s.requestMatchers("api/login").permitAll();
+                            s.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll();
+                            s.requestMatchers("/api/login").permitAll();
                             s.anyRequest().authenticated();
                         })
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)

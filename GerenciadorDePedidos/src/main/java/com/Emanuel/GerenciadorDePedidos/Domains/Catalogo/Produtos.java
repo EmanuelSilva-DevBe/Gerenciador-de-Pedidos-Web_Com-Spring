@@ -11,11 +11,10 @@ import org.hibernate.annotations.ColumnDefault;
 import java.math.BigDecimal;
 
 @Table(name = "Produtos")
-@Entity
+@Entity(name = "produto")
 @Getter
 @Setter
 @NoArgsConstructor
-
 public class Produtos {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
