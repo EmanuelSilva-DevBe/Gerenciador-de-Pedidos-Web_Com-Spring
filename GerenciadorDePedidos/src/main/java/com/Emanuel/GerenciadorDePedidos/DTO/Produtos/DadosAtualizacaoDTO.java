@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 public record DadosAtualizacaoDTO(
         @NotNull
-        Long idVenda,
+        Long idProduto,
         String nomeProduto,
         BigDecimal precoProduto,
         String descricao

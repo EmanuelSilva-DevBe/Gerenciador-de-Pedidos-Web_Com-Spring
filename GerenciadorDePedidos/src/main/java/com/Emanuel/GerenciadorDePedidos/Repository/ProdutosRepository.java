@@ -20,5 +20,5 @@ public interface ProdutosRepository extends JpaRepository<Produtos, Long> {
             SELECT p FROM produto p
             WHERE p.ativo = true            
             """)
-    Page<Produtos> findAllByAtivoTrue(Pageable paginacao);
+    Page<Produtos> findByAtivoTrue(Pageable paginacao);
 }

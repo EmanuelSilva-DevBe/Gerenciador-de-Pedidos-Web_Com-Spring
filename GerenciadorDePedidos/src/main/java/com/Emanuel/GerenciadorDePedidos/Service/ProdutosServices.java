@@ -9,6 +9,7 @@ import com.Emanuel.GerenciadorDePedidos.Repository.ProdutosRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -44,8 +45,8 @@ public class ProdutosServices {
         produtos.excluirProduto();
     }
 
-    public Page<ListaProdutosDTO> listarTodos(Pageable paginacao) {
-        return repositorio.findAllByAtivoTrue(paginacao)
+    public Page<ListaProdutosDTO> listarTodos(@PageableDefault(size = 10, page = 0, sort = "id") Pageable paginacao) {
+        return repositorio.findByAtivoTrue(paginacao)
                 .map(ListaProdutosDTO::new);
     }
 
@@ -54,10 +55,11 @@ public class ProdutosServices {
     }
 
     public void atualizaDadosProduto(DadosAtualizacaoDTO dados){
-        var produto = repositorio.getReferenceById(dados.idVenda());
+        var produto = repositorio.getReferenceById(dados.idProduto());
 
         produto.atualizaDados(dados);
     }
+
 
 
 

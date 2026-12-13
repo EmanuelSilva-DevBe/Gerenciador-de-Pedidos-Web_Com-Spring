@@ -2,6 +2,7 @@ package com.Emanuel.GerenciadorDePedidos.Controller;
 
 import com.Emanuel.GerenciadorDePedidos.DTO.ListaProdutosDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.CadastroProdutoDTO;
+import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.DadosAtualizacaoDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.DadosDetalhamentoProdutoDTO;
 import com.Emanuel.GerenciadorDePedidos.DTO.Produtos.ProdutosDTO;
 import com.Emanuel.GerenciadorDePedidos.Domains.Catalogo.Produtos;
@@ -11,6 +12,7 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -43,6 +45,7 @@ public class ProdutosController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+    @Transactional
     @PostMapping("/cadastro")
     public ResponseEntity<DadosDetalhamentoProdutoDTO> cadastro(
             @Valid @RequestBody CadastroProdutoDTO dados,
@@ -53,4 +56,21 @@ public class ProdutosController {
 
         return ResponseEntity.created(uri).body(new DadosDetalhamentoProdutoDTO(produto));
     }
+
+    @Transactional
+    @PutMapping("/atualiza")
+    public ResponseEntity atualizaProduto(@Valid @RequestBody DadosAtualizacaoDTO dados){
+        service.atualizaDadosProduto(dados);
+
+        return ResponseEntity.ok("O produto foi atualizado com sucesso!");
+    }
+
+    @Transactional
+    @DeleteMapping("/excluirProduto/{id}")
+    public ResponseEntity excluirProduto(@PathVariable Long id){
+        service.excluirProduto(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
 }
