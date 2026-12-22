@@ -33,10 +33,10 @@ public class VendaService {
                  .map(DadosVendaDTO::new);
     }
 
-    public Page<DadosVendaDTO> listaVendaPorId(UUID idVenda){
-        repository.findById(idVenda);
-
-        
-    }
+//    public Page<DadosVendaDTO> listaVendaPorId(UUID idVenda){
+//        repository.findById(idVenda);
+//
+//
+//    }
 
 }

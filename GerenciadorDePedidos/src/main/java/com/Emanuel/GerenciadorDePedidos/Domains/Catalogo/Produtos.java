@@ -14,7 +14,6 @@ import java.math.BigDecimal;
 @Entity(name = "produto")
 @Getter
 @Setter
-@NoArgsConstructor
 public class Produtos {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,6 +39,15 @@ public class Produtos {
         this.descricaoProduto = p.descricaoProduto();
         this.categoria = p.categoria();
         this.ativo = p.ativo();
+    }
+
+    public Produtos(Long id, String nomeProduto, BigDecimal precoProduto, String descricaoProduto, Boolean ativo, CategoriaDeProdutos categoria) {
+        this.id = id;
+        this.nomeProduto = nomeProduto;
+        this.precoProduto = precoProduto;
+        this.descricaoProduto = descricaoProduto;
+        this.ativo = ativo;
+        this.categoria = categoria;
     }
 
     public void excluirProduto() {
